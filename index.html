@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMKM Point-of-Sale &amp; FIFO Inventory Valuation Hub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312263A'/%3E%3Crect x='7' y='9' width='18' height='14' rx='2' fill='none' stroke='%23FAF8F5' stroke-width='2'/%3E%3Cline x1='7' y1='14' x2='25' y2='14' stroke='%2363B3ED' stroke-width='2'/%3E%3Ccircle cx='12' cy='19' r='1.5' fill='%23FAF8F5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">POS</span>
+        <div>
+          <h1>UMKM POS &amp; FIFO Inventory Valuation Hub</h1>
+          <p class="subtitle">Kasir Ritel Terintegrasi &bull; Kalkulasi HPP FIFO Otomatis &bull; PPN 11% &amp; Struk Cetak</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-export-csv" class="btn btn-secondary btn-sm">Export CSV</button>
+        <button type="button" id="btn-reset-demo" class="btn btn-ghost btn-sm">Reset Demo</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container no-print">
+    <!-- Daily KPIs -->
+    <section class="kpi-grid" aria-label="Ringkasan Penjualan dan Persediaan">
+      <div class="kpi-card">
+        <span class="kpi-label">Omzet Penjualan</span>
+        <strong class="kpi-value" id="kpi-revenue">Rp 0</strong>
+        <span class="kpi-meta" id="kpi-orders">0 transaksi selesai</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">HPP FIFO (COGS)</span>
+        <strong class="kpi-value" id="kpi-cogs">Rp 0</strong>
+        <span class="kpi-meta">Dihitung dari batch tertua (FIFO)</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Laba Kotor (Gross Profit)</span>
+        <strong class="kpi-value" id="kpi-profit">Rp 0</strong>
+        <span class="kpi-meta" id="kpi-margin">Margin kotor 0%</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Nilai Persediaan (FIFO)</span>
+        <strong class="kpi-value" id="kpi-inv-value">Rp 0</strong>
+        <span class="kpi-meta" id="kpi-inv-units">0 unit tersisa</span>
+      </div>
+    </section>
+
+    <!-- Subnav Tabs -->
+    <nav class="subnav" role="tablist" aria-label="Modul POS dan Inventori">
+      <button type="button" class="tab-btn active" data-tab="pos" role="tab" aria-selected="true">Kasir POS</button>
+      <button type="button" class="tab-btn" data-tab="fifo" role="tab" aria-selected="false">Valuasi &amp; Kartu Stok FIFO</button>
+      <button type="button" class="tab-btn" data-tab="analytics" role="tab" aria-selected="false">Analitik Penjualan &amp; Riwayat</button>
+    </nav>
+
+    <!-- TAB 1: KASIR POS -->
+    <section id="panel-pos" class="tab-panel active">
+      <div class="pos-layout">
+        <!-- Product Catalog -->
+        <div class="card">
+          <div class="catalog-toolbar">
+            <div class="search-box">
+              <label for="pos-search" class="sr-only">Cari SKU atau nama produk</label>
+              <input type="search" id="pos-search" placeholder="Cari SKU atau nama produk (mis. KOP-01, Matcha)..." />
+            </div>
+            <div id="category-tabs" class="cat-tabs" role="tablist" aria-label="Kategori Produk"></div>
+          </div>
+          <div id="product-grid" class="product-grid"></div>
+        </div>
+
+        <!-- Cart & Checkout -->
+        <aside class="card cart-card" aria-label="Keranjang Belanja dan Pembayaran">
+          <div class="card-header">
+            <div>
+              <h2>Keranjang Kasir</h2>
+              <p class="muted-text" id="cart-item-count">0 item dipilih</p>
+            </div>
+            <button type="button" id="btn-clear-cart" class="btn btn-ghost btn-sm">Kosongkan</button>
+          </div>
+
+          <div id="cart-items-list" class="cart-list"></div>
+
+          <div class="cart-options">
+            <label class="toggle-row">
+              <input type="checkbox" id="toggle-ppn" checked />
+              <span>Terapkan PPN 11%</span>
+            </label>
+
+            <div class="pay-method-group">
+              <span class="field-label">Metode Pembayaran</span>
+              <div class="pay-pills">
+                <button type="button" class="pay-pill active" data-method="Tunai">Tunai (Cash)</button>
+                <button type="button" class="pay-pill" data-method="QRIS">QRIS</button>
+              </div>
+            </div>
+
+            <div id="cash-calc-box" class="cash-box">
+              <label for="cash-received" class="field-label">Uang Diterima (IDR)</label>
+              <input type="number" id="cash-received" min="0" step="1000" placeholder="0" />
+              <div class="quick-cash-row">
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-cash-exact">Uang Pas</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-add-cash="50000">Rp 50.000</button>
+                <button type="button" class="btn btn-secondary btn-xs" data-add-cash="100000">Rp 100.000</button>
+              </div>
+              <div class="change-line">
+                <span>Kembalian:</span>
+                <strong id="cash-change">Rp 0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="cart-totals">
+            <div class="total-line"><span>Subtotal</span><span id="sum-subtotal" class="mono">Rp 0</span></div>
+            <div class="total-line"><span>PPN (11%)</span><span id="sum-ppn" class="mono">Rp 0</span></div>
+            <div class="total-line grand"><span>Total Tagihan</span><span id="sum-total" class="mono">Rp 0</span></div>
+          </div>
+
+          <div id="pos-error" class="error-banner hidden" role="alert"></div>
+
+          <button type="button" id="btn-checkout" class="btn btn-primary btn-block">
+            Selesaikan Transaksi &amp; Cetak Struk
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: FIFO INVENTORY VALUATION -->
+    <section id="panel-fifo" class="tab-panel">
+      <div class="fifo-grid">
+        <!-- Restock Batch Form -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Tambah Batch Pembelian (Stok Masuk)</h2>
+              <p class="muted-text">Menambah layer biaya baru ke antrean valuasi FIFO.</p>
+            </div>
+          </div>
+          <form id="restock-form" class="restock-form">
+            <div class="form-row">
+              <label for="restock-sku">Produk / SKU</label>
+              <select id="restock-sku" required></select>
+            </div>
+            <div class="form-row-2">
+              <div class="form-row">
+                <label for="restock-qty">Qty Masuk</label>
+                <input type="number" id="restock-qty" min="1" step="1" value="10" required />
+              </div>
+              <div class="form-row">
+                <label for="restock-cost">Harga Beli / Unit (IDR)</label>
+                <input type="number" id="restock-cost" min="500" step="500" placeholder="12000" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Catat Batch Masuk</button>
+          </form>
+        </div>
+
+        <!-- Active Inventory Layers -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Layer Batch Persediaan Aktif (FIFO Queue)</h2>
+              <p class="muted-text">Unit paling lama (urutan atas) akan dikonsumsi terlebih dahulu saat penjualan.</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Produk</th>
+                  <th>Batch</th>
+                  <th class="text-right">Sisa Qty</th>
+                  <th class="text-right">HPP / Unit</th>
+                  <th class="text-right">Nilai Sisa</th>
+                </tr>
+              </thead>
+              <tbody id="fifo-batches-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIFO Movement Ledger -->
+      <div class="card mt-18">
+        <div class="card-header">
+          <div>
+            <h2>Kartu Persediaan FIFO (Inventory Movement Ledger)</h2>
+            <p class="muted-text">Jejak audit keluar-masuk stok beserta HPP FIFO aktual per transaksi.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Ref</th>
+                <th>Tipe</th>
+                <th>SKU</th>
+                <th>Produk</th>
+                <th class="text-right">Qty</th>
+                <th class="text-right">HPP / Unit</th>
+                <th class="text-right">Total Nilai HPP</th>
+              </tr>
+            </thead>
+            <tbody id="fifo-ledger-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ANALYTICS & SALES HISTORY -->
+    <section id="panel-analytics" class="tab-panel">
+      <div class="analytics-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Penjualan per Kategori (SVG Chart)</h2>
+              <p class="muted-text">Kontribusi omzet bersih berdasarkan kategori produk.</p>
+            </div>
+          </div>
+          <div id="category-sales-chart" class="svg-chart-wrap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Riwayat Transaksi Kasir</h2>
+              <p class="muted-text">Klik Struk untuk melihat atau mencetak ulang bukti pembayaran.</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>No. Struk</th>
+                  <th>Waktu</th>
+                  <th>Metode</th>
+                  <th class="text-right">Total</th>
+                  <th class="text-right">HPP FIFO</th>
+                  <th class="text-center">Struk</th>
+                </tr>
+              </thead>
+              <tbody id="sales-history-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Printable Receipt Modal -->
+  <div id="receipt-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="receipt-title">
+    <div class="modal-card">
+      <div class="modal-head no-print">
+        <h2 id="receipt-title">Pratinjau Struk Pembayaran</h2>
+        <div class="btn-group">
+          <button type="button" id="btn-receipt-format" class="btn btn-secondary btn-sm">Mode: Thermal 80mm</button>
+          <button type="button" id="btn-print-receipt" class="btn btn-primary btn-sm">Cetak Struk</button>
+          <button type="button" id="btn-close-receipt" class="btn btn-ghost btn-sm">Tutup</button>
+        </div>
+      </div>
+      <div id="receipt-sheet" class="receipt-sheet thermal"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer no-print">
+    <div class="footer-inner">
+      <span>UMKM Point-of-Sale &amp; FIFO Inventory Valuation Hub &bull; Sistem Informasi Ritel</span>
+      <span>Muhammad Sultan Hafidz Herawan (E6nola)</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
