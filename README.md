@@ -1,5 +1,8 @@
 # UMKM Point-of-Sale & FIFO Inventory Valuation Hub
 
+![umkm-pos-inventory-hub preview](assets/preview.png)
+
+
 A static retail Point-of-Sale (POS) and perpetual **FIFO (First-In, First-Out)** inventory valuation web application built for small-and-medium enterprises (UMKM) and Information Systems coursework.
 
 **Live Demo:** [https://e6nola.github.io/umkm-pos-inventory-hub/](https://e6nola.github.io/umkm-pos-inventory-hub/)
