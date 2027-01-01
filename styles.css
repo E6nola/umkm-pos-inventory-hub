@@ -1,34 +1,29 @@
-/* ==========================================================================
-   UMKM POS & FIFO Inventory Valuation Hub
-   SOLAR NOIR v1.0 Design System | Golden Symmetry Phi (61.8% : 38.2%)
-   ========================================================================== */
-
 :root {
-  /* Locked SOLAR NOIR v1.0 Palette */
-  --sn-solar: #F8D028;
-  --sn-solar-ring: #F8B828;
+  
+  --sn-solar: #1D1D1F;
+  --sn-solar-ring: #EAEAEF;
   --sn-white: #FFFFFF;
-  --sn-ink: #0A0A0A;
-  --sn-stone: #DFE1DD;
-  --sn-stone-soft: #ECEEE9;
-  --sn-hairline: #C6C8C2;
-  --sn-muted: #636560;
-  --sn-dark-surface: #141414;
-  --sn-dark-border: #262626;
-  --sn-dark-muted: #9A9C96;
-  --sn-destructive-light: #C81E1E;
+  --sn-ink: #1D1D1F;
+  --sn-stone: #EFEFF2;
+  --sn-stone-soft: #F5F5F7;
+  --sn-hairline: #E8E8EC;
+  --sn-muted: #6E6E73;
+  --sn-dark-surface: #2C2C2E;
+  --sn-dark-border: #3A3A3C;
+  --sn-dark-muted: #A1A1A6;
+  --sn-destructive-light: #D92D20;
   --sn-destructive-noir: #F87171;
 
-  /* Active Brand Accent Tokens */
+  
   --accent-primary: var(--sn-solar);
   --accent-ring: var(--sn-solar-ring);
-  --accent-on: var(--sn-ink);
+  --accent-on: #FFFFFF;
 
-  /* Typography */
-  --font-display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
-  --font-ui: "Jost", "Futura", system-ui, -apple-system, sans-serif;
+  
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-ui: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Spacing Scale (8pt Grid + 4px Micro Exception) */
+  
   --space-micro: 4px;
   --space-1: 8px;
   --space-2: 16px;
@@ -37,13 +32,13 @@
   --space-6: 48px;
   --space-8: 64px;
 
-  /* Radius Polarity */
-  --radius-sharp: 0px;
+  
+  Npx;
   --radius-modal: 16px;
   --radius-sheet-top: 24px 24px 0 0;
   --radius-pill: 9999px;
 
-  /* Motion */
+  
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-press: 100ms;
   --dur-snap: 140ms;
@@ -51,7 +46,6 @@
   --dur-drawer: 260ms;
 }
 
-/* Base Reset & Browser Surface Polish */
 *,
 *::before,
 *::after {
@@ -76,11 +70,10 @@ body {
 }
 
 ::selection {
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #1D1D1F;
+  color: #FFFFFF;
 }
 
-/* Hairline Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -98,7 +91,6 @@ body {
   background: var(--sn-ink);
 }
 
-/* Accessibility Helpers */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -121,7 +113,7 @@ body {
   padding: 12px 20px;
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   text-decoration: none;
 }
@@ -146,7 +138,6 @@ body {
   text-align: center;
 }
 
-/* Interactive Controls & Focus Discipline */
 button,
 a[href],
 select,
@@ -182,30 +173,26 @@ button:not(:disabled):active,
 
 [data-surface="noir"] :focus-visible,
 .triband-summary :focus-visible {
-  outline-color: var(--sn-solar);
+  outline-color: #FFFFFF;
 }
 
-/* Vertical -90deg Editorial Type (Short Stamps Only) */
 .sn-vertical-rl {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   white-space: nowrap;
 }
 
-/* Solar Circle Motif */
 .sn-solar-o {
   display: inline-block;
   width: 0.76em;
   height: 0.76em;
   border-radius: var(--radius-pill);
-  background-color: var(--sn-solar);
+  background-color: #1D1D1F;
   vertical-align: -0.04em;
   margin: 0 0.04em;
-}
 
-/* ==========================================================================
-   1. Sticky Editorial Masthead (64px Hairline Header)
-   ========================================================================== */
+  color: #FFFFFF;}
+
 .topbar {
   position: sticky;
   top: 0;
@@ -252,7 +239,6 @@ button:not(:disabled):active,
   white-space: nowrap;
 }
 
-/* Circular / Pill Workspace View Discs */
 .view-nav {
   display: flex;
   align-items: center;
@@ -288,7 +274,7 @@ button:not(:disabled):active,
 .view-disc.active {
   background-color: var(--sn-ink);
   color: var(--sn-white);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
 .view-disc-index {
@@ -313,12 +299,12 @@ button:not(:disabled):active,
   min-height: 44px;
   padding: 0 var(--space-2);
   border: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   background-color: var(--sn-white);
   color: var(--sn-ink);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   transition: background-color var(--dur-snap) var(--ease-editorial),
     border-color var(--dur-snap) var(--ease-editorial),
@@ -326,7 +312,7 @@ button:not(:disabled):active,
 }
 
 .btn-hairline:hover:not(:disabled) {
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   background-color: var(--sn-stone-soft);
 }
 
@@ -346,13 +332,13 @@ button:not(:disabled):active,
   gap: var(--space-1);
   min-height: 44px;
   padding: 0 var(--space-2);
-  border: 1px solid var(--sn-ink);
+  border: 1px solid #E8E8EC;
   border-radius: var(--radius-pill);
   background-color: var(--sn-white);
   color: var(--sn-ink);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
 }
 
@@ -364,16 +350,13 @@ button:not(:disabled):active,
   height: 24px;
   padding: 0 6px;
   border-radius: var(--radius-pill);
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #1D1D1F;
+  color: #FFFFFF;
   font-size: 0.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-/* ==========================================================================
-   2. Main Shell & Swiss Financial Broadsheet Strip (Zero 4-KPI Boxes)
-   ========================================================================== */
 .workspace-shell {
   max-width: 1440px;
   margin: 0 auto;
@@ -418,7 +401,6 @@ button:not(:disabled):active,
   min-width: 0;
 }
 
-/* Focal Monumental Metric with Flush Solar Vertical Tag */
 .focal-metric {
   display: flex;
   align-items: stretch;
@@ -467,9 +449,9 @@ button:not(:disabled):active,
   align-items: center;
   justify-content: center;
   padding: 6px 6px;
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
-  border-radius: var(--radius-sharp);
+  background-color: #1D1D1F;
+  color: #FFFFFF;
+  border-radius: 9999px;
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -478,7 +460,6 @@ button:not(:disabled):active,
   flex-shrink: 0;
 }
 
-/* Open Unboxed Secondary Metrics Separated by 1px Vertical Hairlines */
 .open-metric {
   border-left: 1px solid var(--sn-hairline);
   padding: var(--space-micro) var(--space-1) var(--space-micro) var(--space-3);
@@ -500,7 +481,6 @@ button:not(:disabled):active,
   white-space: nowrap;
 }
 
-/* Tab Panel State */
 .tab-panel {
   display: none;
 }
@@ -509,9 +489,6 @@ button:not(:disabled):active,
   display: block;
 }
 
-/* ==========================================================================
-   3. TAB 1: Asymmetric Editorial POS (61.8% Catalog : 38.2% Tri-Band Bag)
-   ========================================================================== */
 .pos-phi-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
@@ -519,7 +496,6 @@ button:not(:disabled):active,
   min-width: 0;
 }
 
-/* Left 61.8% Daylight Catalog Workspace */
 .catalog-column {
   padding: var(--space-3) var(--space-4) var(--space-6) var(--space-6);
   background-color: var(--sn-white);
@@ -533,7 +509,6 @@ button:not(:disabled):active,
   margin-bottom: var(--space-2);
 }
 
-/* Architectural Underline Search Field */
 .search-underline-wrap {
   position: relative;
   display: flex;
@@ -556,7 +531,7 @@ button:not(:disabled):active,
   width: 100%;
   min-height: 44px;
   border: 0;
-  border-radius: var(--radius-sharp);
+  border-radius: 16px;
   background: transparent;
   color: var(--sn-ink);
   font-family: var(--font-ui);
@@ -588,7 +563,6 @@ button:not(:disabled):active,
   color: var(--sn-ink);
 }
 
-/* Category Filter Bar + Circular Discs */
 .category-bar {
   display: flex;
   align-items: center;
@@ -626,13 +600,13 @@ button:not(:disabled):active,
 
 .cat-disc:hover {
   background-color: var(--sn-stone-soft);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
 .cat-disc.active {
   background-color: var(--sn-ink);
   color: var(--sn-white);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
 .catalog-count {
@@ -644,7 +618,6 @@ button:not(:disabled):active,
   font-variant-numeric: tabular-nums;
 }
 
-/* Sharp 0px SKU Product Grid Separated by Crisp 1px Hairlines */
 .product-matrix {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -742,8 +715,8 @@ button:not(:disabled):active,
 
 .stock-indicator--low {
   padding: 2px 8px;
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #1D1D1F;
+  color: #FFFFFF;
 }
 
 .stock-indicator--empty {
@@ -763,8 +736,9 @@ button:not(:disabled):active,
 }
 
 .status-dot--solar {
-  background-color: var(--sn-solar);
-}
+  background-color: #1D1D1F;
+
+  color: #FFFFFF;}
 
 .status-dot--low-on-solar {
   background-color: var(--sn-ink);
@@ -801,8 +775,8 @@ button:not(:disabled):active,
   justify-content: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--sn-ink);
-  border-radius: var(--radius-sharp);
+  border: 1px solid #E8E8EC;
+  border-radius: 9999px;
   background-color: var(--sn-white);
   color: var(--sn-ink);
   flex-shrink: 0;
@@ -822,13 +796,12 @@ button:not(:disabled):active,
   background-color: var(--sn-stone-soft);
 }
 
-/* Flush Inner-Right Sunburst Yellow Vertical -90deg Price Strip */
 .sku-price-strip {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #1D1D1F;
+  color: #FFFFFF;
   border-radius: var(--radius-sharp);
   padding: var(--space-1) 0;
   font-size: 0.75rem;
@@ -843,7 +816,6 @@ button:not(:disabled):active,
   color: var(--sn-muted);
 }
 
-/* Catalog Empty Search State */
 .catalog-empty {
   grid-column: 1 / -1;
   background-color: var(--sn-white);
@@ -861,10 +833,6 @@ button:not(:disabled):active,
   max-width: 42ch;
 }
 
-/* ==========================================================================
-   4. Right 38.2% Canonical Tri-Band Checkout Column
-      Band 1: Pure White Cart -> Band 2: Ink Black [24,24,0,0] -> Band 3: #F8D028 CTA
-   ========================================================================== */
 .triband-column {
   position: sticky;
   top: 64px;
@@ -875,7 +843,6 @@ button:not(:disabled):active,
   min-width: 0;
 }
 
-/* Band 1: Pure White Itemized Cart & Tender Controls */
 .triband-body {
   padding: 14px var(--space-4) 12px var(--space-3);
   display: flex;
@@ -921,7 +888,6 @@ button:not(:disabled):active,
   font-variant-numeric: tabular-nums;
 }
 
-/* Cart Line Items (Open Hairline Rows, Plate C Homage) */
 .cart-items-list {
   display: flex;
   flex-direction: column;
@@ -961,13 +927,12 @@ button:not(:disabled):active,
   border-bottom: 0;
 }
 
-/* Sharp 0px SKU Swatch Wearing Inner-Right Yellow Price Strip */
 .cart-thumb {
   position: relative;
   width: 48px;
   height: 48px;
   background-color: var(--sn-stone-soft);
-  border-radius: var(--radius-sharp);
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -992,8 +957,8 @@ button:not(:disabled):active,
   right: 0;
   bottom: 0;
   width: 20px;
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #1D1D1F;
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1036,7 +1001,7 @@ button:not(:disabled):active,
   width: 36px;
   height: 36px;
   border: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   background-color: var(--sn-white);
   color: var(--sn-ink);
   transition: border-color var(--dur-snap) var(--ease-editorial),
@@ -1068,7 +1033,6 @@ button:not(:disabled):active,
   font-variant-numeric: tabular-nums;
 }
 
-/* Payment Method, PPN & Discount Controls */
 .checkout-controls {
   display: flex;
   flex-direction: column;
@@ -1112,7 +1076,7 @@ button:not(:disabled):active,
   color: var(--sn-ink);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   transition: background-color var(--dur-toggle) var(--ease-editorial),
     color var(--dur-toggle) var(--ease-editorial),
@@ -1120,13 +1084,13 @@ button:not(:disabled):active,
 }
 
 .pay-pill:hover {
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
 .pay-pill.active {
   background-color: var(--sn-ink);
   color: var(--sn-white);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
 .discount-discs {
@@ -1154,13 +1118,13 @@ button:not(:disabled):active,
 }
 
 .disc-circle:hover {
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
 .disc-circle.active {
   background-color: var(--sn-ink);
   color: var(--sn-white);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
 .ppn-toggle {
@@ -1181,7 +1145,6 @@ button:not(:disabled):active,
   cursor: pointer;
 }
 
-/* Cash Tender Underline Box */
 .cash-tender {
   display: flex;
   flex-direction: column;
@@ -1222,7 +1185,7 @@ button:not(:disabled):active,
   width: 100%;
   min-height: 32px;
   border: 0;
-  border-radius: var(--radius-sharp);
+  border-radius: 16px;
   background: transparent;
   font-family: var(--font-ui);
   font-size: 0.9375rem;
@@ -1245,7 +1208,7 @@ button:not(:disabled):active,
   min-height: 30px;
   padding: 0 9px;
   border: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   background-color: var(--sn-white);
   color: var(--sn-ink);
   font-size: 0.75rem;
@@ -1257,11 +1220,10 @@ button:not(:disabled):active,
 }
 
 .quick-cash-btn:hover {
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   background-color: var(--sn-stone-soft);
 }
 
-/* Inline Accessible Error Banner */
 .pos-error-banner {
   padding: 8px 12px;
   border: 1px solid var(--sn-destructive-light);
@@ -1272,7 +1234,6 @@ button:not(:disabled):active,
   font-weight: 500;
 }
 
-/* Band 2: Rising Ink Black [24, 24, 0, 0] Summary Slab */
 .triband-summary {
   background-color: var(--sn-ink);
   color: var(--sn-white);
@@ -1310,7 +1271,7 @@ button:not(:disabled):active,
 }
 
 .summary-val--solar {
-  color: var(--sn-solar);
+  color: #1D1D1F;
 }
 
 .summary-rule {
@@ -1339,11 +1300,10 @@ button:not(:disabled):active,
   font-size: clamp(1.5rem, 1.9vw, 1.875rem);
   font-weight: 500;
   line-height: 1;
-  color: var(--sn-solar);
+  color: #FFFFFF;
   font-variant-numeric: tabular-nums;
 }
 
-/* Band 3: Full-Width Sunburst Yellow Action Slab */
 .triband-cta {
   display: flex;
   align-items: center;
@@ -1353,29 +1313,27 @@ button:not(:disabled):active,
   min-height: 56px;
   padding: 0 var(--space-3);
   border: 0;
-  border-radius: var(--radius-sharp);
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  border-radius: 9999px;
+  background-color: #1D1D1F;
+  color: #FFFFFF;
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   transition: background-color var(--dur-snap) var(--ease-editorial),
     transform var(--dur-press) var(--ease-editorial);
 }
 
 .triband-cta:hover:not(:disabled) {
-  background-color: var(--sn-solar-ring);
-}
+  background-color: #1D1D1F;
+
+  color: #FFFFFF;}
 
 .triband-cta:disabled {
   background-color: var(--sn-stone);
   color: var(--sn-muted);
 }
 
-/* ==========================================================================
-   5. TAB 2: Perpetual FIFO Valuation & Inventory Ledger
-   ========================================================================== */
 .section-pad {
   padding: var(--space-4) var(--space-6) var(--space-6);
 }
@@ -1408,7 +1366,6 @@ button:not(:disabled):active,
   max-width: 60ch;
 }
 
-/* Architectural Restock Intake Form */
 .restock-form {
   display: flex;
   flex-direction: column;
@@ -1437,7 +1394,7 @@ button:not(:disabled):active,
   min-height: 44px;
   border: 0;
   border-bottom: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 16px;
   background-color: transparent;
   color: var(--sn-ink);
   font-family: var(--font-ui);
@@ -1464,20 +1421,21 @@ button:not(:disabled):active,
   min-height: 52px;
   padding: 0 var(--space-3);
   border: 0;
-  border-radius: var(--radius-sharp);
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  color: #1D1D1F;
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   transition: background-color var(--dur-snap) var(--ease-editorial),
     transform var(--dur-press) var(--ease-editorial);
 }
 
 .btn-solar-slab:hover:not(:disabled) {
-  background-color: var(--sn-solar-ring);
-}
+  background-color: #FFFFFF;
+
+  color: #1D1D1F;}
 
 .form-status-msg {
   padding: 10px 12px;
@@ -1493,7 +1451,6 @@ button:not(:disabled):active,
   color: var(--sn-destructive-light);
 }
 
-/* Stone Mist Editorial Methodology Note */
 .stone-note {
   margin-top: var(--space-4);
   padding: var(--space-3);
@@ -1516,7 +1473,6 @@ button:not(:disabled):active,
   max-width: 52ch;
 }
 
-/* Open Horizontal 1px Hairline Data Tables (Zero Outer Box) */
 .ledger-section {
   margin-top: var(--space-6);
   padding-top: var(--space-4);
@@ -1548,8 +1504,8 @@ button:not(:disabled):active,
 
 .sn-table thead th {
   padding: 12px 12px 12px 0;
-  border-top: 1px solid var(--sn-ink);
-  border-bottom: 1px solid var(--sn-ink);
+  border-top: 1px solid #E8E8EC;
+  border-bottom: 1px solid #E8E8EC;
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -1593,15 +1549,15 @@ button:not(:disabled):active,
   gap: 6px;
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .fifo-tag--solar {
   padding: 3px 8px;
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #1D1D1F;
+  color: #FFFFFF;
 }
 
 .fifo-tag--ink {
@@ -1610,9 +1566,6 @@ button:not(:disabled):active,
   color: var(--sn-ink);
 }
 
-/* ==========================================================================
-   6. TAB 3: Sales Analytics (Swiss Proportional Tape + Daylight Chart + History)
-   ========================================================================== */
 .proportional-band-wrap {
   margin-bottom: var(--space-4);
 }
@@ -1647,8 +1600,8 @@ button:not(:disabled):active,
 }
 
 .tape-segment--solar {
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #D2D2D7;
+  color: #1D1D1F;
 }
 
 .tape-segment--stone {
@@ -1693,8 +1646,9 @@ button:not(:disabled):active,
 }
 
 .legend-swatch--solar {
-  background-color: var(--sn-solar);
-}
+  background-color: #1D1D1F;
+
+  color: #FFFFFF;}
 
 .legend-swatch--stone {
   background-color: var(--sn-stone);
@@ -1704,7 +1658,7 @@ button:not(:disabled):active,
 .daylight-chart-panel {
   background-color: var(--sn-stone-soft);
   padding: var(--space-3);
-  border-radius: var(--radius-sharp);
+  border-radius: 16px;
 }
 
 .svg-chart-wrap {
@@ -1718,13 +1672,13 @@ button:not(:disabled):active,
   justify-content: center;
   min-height: 36px;
   padding: 0 14px;
-  border: 1px solid var(--sn-ink);
-  border-radius: var(--radius-sharp);
+  border: 1px solid #E8E8EC;
+  border-radius: 9999px;
   background-color: var(--sn-white);
   color: var(--sn-ink);
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   transition: background-color var(--dur-snap) var(--ease-editorial),
     color var(--dur-snap) var(--ease-editorial);
@@ -1735,9 +1689,6 @@ button:not(:disabled):active,
   color: var(--sn-white);
 }
 
-/* ==========================================================================
-   7. Receipt Preview Modal (16px Dialog Shell + Stone Mist Mat + 0px Paper)
-   ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1755,7 +1706,7 @@ button:not(:disabled):active,
   max-height: 90vh;
   overflow-y: auto;
   background-color: var(--sn-white);
-  border: 1px solid var(--sn-ink);
+  border: 1px solid #E8E8EC;
   border-radius: var(--radius-modal);
   display: flex;
   flex-direction: column;
@@ -1793,13 +1744,13 @@ button:not(:disabled):active,
   width: 44px;
   height: 44px;
   border: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   background-color: var(--sn-white);
   color: var(--sn-ink);
 }
 
 .btn-icon-close:hover {
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   background-color: var(--sn-stone-soft);
 }
 
@@ -1811,8 +1762,8 @@ button:not(:disabled):active,
 .receipt-sheet {
   margin: 0 auto;
   background-color: var(--sn-white);
-  border: 1px solid var(--sn-ink);
-  border-radius: var(--radius-sharp);
+  border: 1px solid #E8E8EC;
+  border-radius: 16px;
   padding: var(--space-3);
   color: var(--sn-ink);
   font-family: var(--font-ui);
@@ -1831,7 +1782,7 @@ button:not(:disabled):active,
 .receipt-brand {
   text-align: center;
   padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--sn-ink);
+  border-bottom: 1px solid #E8E8EC;
 }
 
 .receipt-brand-title {
@@ -1864,7 +1815,7 @@ button:not(:disabled):active,
 
 .receipt-totals {
   padding: var(--space-2) 0;
-  border-bottom: 1px solid var(--sn-ink);
+  border-bottom: 1px solid #E8E8EC;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1886,9 +1837,6 @@ button:not(:disabled):active,
   color: var(--sn-muted);
 }
 
-/* ==========================================================================
-   8. Editorial Footer
-   ========================================================================== */
 .site-footer {
   border-top: 1px solid var(--sn-hairline);
   background-color: var(--sn-white);
@@ -1912,11 +1860,7 @@ button:not(:disabled):active,
   font-weight: 500;
 }
 
-/* ==========================================================================
-   9. Responsive Breakpoints (Safe down to 360px, Zero Horizontal Overflow)
-   ========================================================================== */
-@media (max-width: 1240px) {
-  .product-matrix {
+@media (max-width: 1240px) {.product-matrix {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1926,8 +1870,7 @@ button:not(:disabled):active,
   }
 }
 
-@media (max-width: 960px) {
-  .topbar-inner {
+@media (max-width: 960px) {.topbar-inner {
     padding: var(--space-1) var(--space-3);
   }
 
@@ -1998,8 +1941,7 @@ button:not(:disabled):active,
   }
 }
 
-@media (max-width: 600px) {
-  .topbar-inner {
+@media (max-width: 600px) {.topbar-inner {
     padding: 6px var(--space-2);
     gap: 6px;
   }
@@ -2106,11 +2048,7 @@ button:not(:disabled):active,
   }
 }
 
-/* ==========================================================================
-   10. Motion Reduction & Print Styles
-   ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-  *,
+@media (prefers-reduced-motion: reduce) {*,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
@@ -2119,8 +2057,7 @@ button:not(:disabled):active,
   }
 }
 
-@media print {
-  .no-print {
+@media print {.no-print {
     display: none !important;
   }
 
@@ -2136,7 +2073,7 @@ button:not(:disabled):active,
 
   .modal-dialog {
     border: 0;
-    border-radius: 0;
+    border-radius: 16px;
     max-height: none;
     max-width: none;
   }
@@ -2150,4 +2087,223 @@ button:not(:disabled):active,
     border: 0;
     padding: 0;
   }
+}
+
+:root {
+  --sn-solar: #1D1D1F;
+  --sn-solar-ring: #EAEAEF;
+  --sn-white: #FFFFFF;
+  --sn-ink: #1D1D1F;
+  --sn-stone: #EFEFF2;
+  --sn-stone-soft: #F5F5F7;
+  --sn-hairline: #E8E8EC;
+  --sn-muted: #6E6E73;
+  --sn-dark-surface: #2C2C2E;
+  --sn-dark-border: #3A3A3C;
+  --sn-dark-muted: #A1A1A6;
+  --sn-destructive-light: #D92D20;
+  --sn-destructive-noir: #F87171;
+  --sn-status-active: #1D1D1F;
+  --sn-status-settled-light: #1D1D1F;
+  --sn-status-settled-noir: #FFFFFF;
+  --accent-primary: #1D1D1F;
+  --accent-ring: #EAEAEF;
+  --accent-on: #FFFFFF;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-ui: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius-sharp: 16px;
+  --radius-modal: 20px;
+  --radius-sheet-top: 24px 24px 0 0;
+  --radius-pill: 9999px;
+}
+
+html, body {
+  background: #FFFFFF;
+  color: #1D1D1F;
+  font-family: var(--font-ui);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+::selection {
+  background: #1D1D1F;
+  color: #FFFFFF;
+}
+
+[data-surface="noir"],
+[class*="triband-slab"],
+[class*="summary-slab"],
+[class*="noir-header"],
+[class*="noir-rail"],
+[class*="noir-panel"],
+.triband-summary,
+.order-summary-slab,
+.bag-summary-slab,
+.checkout-slab {
+  --sn-solar: #FFFFFF;
+  --sn-solar-ring: #A1A1A6;
+  --accent-primary: #FFFFFF;
+  --sn-status-active: #FFFFFF;
+  --accent-on: #1D1D1F;
+  --surface-bg: #1D1D1F;
+  --surface-fg: #FFFFFF;
+  --surface-muted: #A1A1A6;
+  --surface-border: #3A3A3C;
+}
+
+[data-surface="noir"] [class*="summary-total"],
+[data-surface="noir"] [class*="posture-total"],
+[data-surface="noir"] [class*="slab-total"],
+[data-surface="noir"] [class*="settlement-total"],
+[data-surface="noir"] [class*="watch-delta"],
+[data-surface="noir"] [class*="risk-id"],
+[data-surface="noir"] .rem-id,
+[data-surface="noir"] .partition-kind,
+[data-surface="noir"] .summary-val--solar,
+[data-surface="noir"] .sn-pulse-highlight,
+[class*="triband-slab"] [class*="total"],
+[class*="summary-slab"] [class*="total"],
+[class*="settlement-slab"] [class*="total"],
+.settlement-total-value,
+.settlement-total-v,
+.settlement-total-v .num-sign,
+.summary-val--solar,
+.rem-id,
+.partition-kind,
+#summaryUrgentCount,
+.triband-summary span[style],
+.summary-slab .badge-urgent,
+.urgent-pill {
+  color: #FFFFFF !important;
+}
+
+.restock-btn,
+.sn-stamp.stamp-p1,
+.sn-edge-tag-ink,
+.chip-urgent,
+.status-urgent,
+.urgent-count,
+.badge-solar {
+  background: #1D1D1F !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+
+[data-surface="noir"] .chip-urgent,
+[data-surface="noir"] .status-urgent,
+[data-surface="noir"] .urgent-count,
+.triband-slab span:not([class*="muted"]):not([class*="label"]) {
+  color: #FFFFFF;
+}
+
+.meta-sep {
+  color: #6E6E73 !important;
+}
+
+.sn-vertical-rl,
+[class*="vertical-tag"],
+[class*="edge-tag"],
+[class*="hero-tag"] {
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 28px !important;
+  border-radius: 9999px !important;
+  background: #F5F5F7 !important;
+  color: #1D1D1F !important;
+  border: none !important;
+  padding: 4px 12px !important;
+  letter-spacing: 0.02em !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+[class*="price-strip"],
+[class*="photo-price"],
+[class*="edge-price"] {
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  top: 12px !important;
+  left: 12px !important;
+  right: auto !important;
+  bottom: auto !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #1D1D1F !important;
+  border: none !important;
+  padding: 4px 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+}
+
+[class*="edition-stamp"],
+[class*="hero-edition"],
+.hero-meta-vertical {
+  position: static !important;
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  margin-bottom: 12px !important;
+  display: inline-block !important;
+}
+
+[class*="solar-o"],
+.hero-spine,
+[class*="ring-decor"],
+[class*="decor-ring"],
+[class*="giant-ring"],
+[class*="hero-ring"],
+[class*="plate-ring"],
+[class*="bg-ring"],
+[class*="specimen-ring"],
+.sn-ring,
+.solar-ring,
+.ring-motif,
+.rings-backdrop {
+  display: none !important;
+}
+
+[data-surface="solar"],
+[data-surface="stone"] {
+  --surface-bg: #F5F5F7 !important;
+  --surface-fg: #1D1D1F !important;
+  --surface-muted: #6E6E73 !important;
+  --surface-border: #E8E8EC !important;
+  background-color: #F5F5F7 !important;
+  color: #1D1D1F !important;
+}
+
+.btn,
+[class*="btn-"],
+button[type="submit"] {
+  border-radius: 9999px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border-radius: 12px;
+  border-color: #E8E8EC;
+  background-color: #F5F5F7;
+  color: #1D1D1F;
+}
+
+[data-surface="noir"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-surface="noir"] select,
+[data-surface="noir"] textarea,
+.triband-slab input,
+.triband-slab select,
+.triband-slab textarea {
+  background-color: #2C2C2E;
+  border-color: #3A3A3C;
+  color: #FFFFFF;
+}
+
+img {
+  border-radius: 16px;
 }

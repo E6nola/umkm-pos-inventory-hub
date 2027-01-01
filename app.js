@@ -131,7 +131,7 @@
   const ICON_PLUS = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><line x1="8" y1="2.5" x2="8" y2="13.5"/><line x1="2.5" y1="8" x2="13.5" y2="8"/></svg>`;
   const ICON_MINUS = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><line x1="2.5" y1="8" x2="13.5" y2="8"/></svg>`;
   const ICON_CLOSE = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"/><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"/></svg>`;
-  const ICON_SOLAR_RING = `<svg class="cart-empty-ring" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="15" stroke="#F8B828" stroke-width="8"/></svg>`;
+  const ICON_SOLAR_RING = `<svg class="cart-empty-ring" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="15" stroke="#6E6E73" stroke-width="8"/></svg>`;
 
   function deepClone(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -784,14 +784,14 @@
         <div class="tape-legend">${legendHtml}</div>
       `;
 
-      // Daylight SVG horizontal bar comparison (0px sharp bars in SOLAR NOIR triad)
+      // Daylight SVG horizontal bar comparison (0px sharp bars in PAPER INK triad)
       const maxVal = Math.max(...entries.map((e) => e[1]), 1);
       const width = 460;
       const padL = 132;
       const padR = 104;
       const barW = width - padL - padR;
       const height = entries.length * 46 + 16;
-      const barFills = ["#0A0A0A", "#F8D028", "#636560"];
+      const barFills = ["#1D1D1F", "#1D1D1F", "#6E6E73"];
 
       const bars = entries
         .map(([cat, val], idx) => {
@@ -799,9 +799,9 @@
           const w = Math.max(6, (val / maxVal) * barW);
           const fill = barFills[idx % barFills.length];
           return `<g>
-            <text x="${padL - 12}" y="${y + 20}" text-anchor="end" font-size="12" font-weight="500" fill="#0A0A0A" font-family="Jost, sans-serif">${escapeHtml(cat)}</text>
+            <text x="${padL - 12}" y="${y + 20}" text-anchor="end" font-size="12" font-weight="500" fill="#1D1D1F" font-family="Plus Jakarta Sans, sans-serif">${escapeHtml(cat)}</text>
             <rect x="${padL}" y="${y + 4}" width="${w.toFixed(1)}" height="24" fill="${fill}" />
-            <text x="${padL + w + 8}" y="${y + 20}" font-size="12" font-weight="600" fill="#0A0A0A" font-family="Jost, sans-serif">${escapeHtml(formatIDR(val))}</text>
+            <text x="${padL + w + 8}" y="${y + 20}" font-size="12" font-weight="600" fill="#1D1D1F" font-family="Plus Jakarta Sans, sans-serif">${escapeHtml(formatIDR(val))}</text>
           </g>`;
         })
         .join("");
